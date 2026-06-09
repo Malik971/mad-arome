@@ -1,0 +1,182 @@
+<section
+  class="testimonials color-{{ section.settings.color_scheme }} gradient"
+  style="
+    --testimonials-padding-top: {{ section.settings.padding_top }}px;
+    --testimonials-padding-bottom: {{ section.settings.padding_bottom }}px;
+  "
+>
+  <div class="page-width testimonials__container">
+    <header class="testimonials__intro">
+      {%- if section.settings.eyebrow != blank -%}
+        <p class="testimonials__eyebrow">{{ section.settings.eyebrow | escape }}</p>
+      {%- endif -%}
+
+      {%- if section.settings.heading != blank -%}
+        <h2 class="testimonials__heading">{{ section.settings.heading | escape }}</h2>
+      {%- endif -%}
+
+      {%- if section.settings.intro != blank -%}
+        <div class="testimonials__lede rte">{{ section.settings.intro }}</div>
+      {%- endif -%}
+    </header>
+
+    <div class="testimonials__list">
+      {% content_for 'blocks' %}
+    </div>
+  </div>
+</section>
+
+{% stylesheet %}
+  .testimonials {
+    padding-top: var(--testimonials-padding-top);
+    padding-bottom: var(--testimonials-padding-bottom);
+  }
+
+  .testimonials__container {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 48px;
+  }
+
+  @media screen and (min-width: 990px) {
+    .testimonials__container {
+      grid-template-columns: 1fr 1.6fr;
+      gap: 96px;
+      align-items: start;
+    }
+  }
+
+  .testimonials__intro {
+    position: sticky;
+    top: 32px;
+  }
+
+  .testimonials__eyebrow {
+    margin: 0 0 20px 0;
+    font-family: var(--font-body-family);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    opacity: 0.9;
+  }
+
+  .testimonials__heading {
+    margin: 0 0 28px 0;
+    font-family: var(--font-heading-family);
+    font-weight: 600;
+    font-size: clamp(2.5rem, 4.5vw, 3.75rem);
+    letter-spacing: -0.025em;
+    line-height: 1.1;
+  }
+
+  .testimonials__lede {
+    font-family: var(--font-body-family);
+    font-size: 1.1875rem;
+    line-height: 1.65;
+    opacity: 0.9;
+    max-width: 36ch;
+  }
+
+  .testimonials__list {
+    display: flex;
+    flex-direction: column;
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Témoignages chefs",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Sur-titre",
+      "default": "Ils nous font confiance"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Titre",
+      "default": "La parole aux chefs"
+    },
+    {
+      "type": "richtext",
+      "id": "intro",
+      "label": "Introduction",
+      "default": "<p>Pâtissiers, chocolatiers et restaurateurs qui travaillent nos lots au quotidien.</p>"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Palette",
+      "default": "scheme-1"
+    },
+    {
+      "type": "header",
+      "content": "Espacement"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Padding haut",
+      "default": 80
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Padding bas",
+      "default": 80
+    }
+  ],
+  "blocks": [
+    {
+      "type": "testimonial"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Témoignages chefs",
+      "blocks": [
+        {
+          "type": "testimonial",
+          "settings": {
+            "quote": "La régularité d'un lot à l'autre est rare. Le profil pruneau et cacao tient la cuisson, c'est exactement ce qu'on cherche.",
+            "author": "Marc Dubois",
+            "role": "Chef pâtissier",
+            "house": "Pâtisserie Dubois, Lyon"
+          }
+        },
+        {
+          "type": "testimonial",
+          "settings": {
+            "quote": "On suit la même parcelle depuis trois ans. Le grain de la gousse, le caviar : c'est constant.",
+            "author": "Camille Renaud",
+            "role": "Chef chocolatier",
+            "house": "Maison Renaud, Bordeaux"
+          }
+        },
+        {
+          "type": "testimonial",
+          "settings": {
+            "quote": "Le service échantillon nous a permis de comparer trois origines à l'aveugle avant de signer.",
+            "author": "Laurent Mercier",
+            "role": "Chef pâtissier",
+            "house": "Restaurant Mercier, Paris"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

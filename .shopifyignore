@@ -1,0 +1,23 @@
+# Atomic-write temp files (Windows / Claude Code Write tool)
+*.tmp.*
+*.tmp
+*~
+.DS_Store
+
+# Editor swap files
+*.swp
+*.swo
+.vscode/
+.idea/
+
+# Project docs that don't belong in the theme bundle
+BRIEF.md
+CLAUDE.md
+AGENTS.md
+copilot-instructions.md
+memory/
+
+# Node / package management (not part of theme)
+node_modules/
+package-lock.json
+package.json

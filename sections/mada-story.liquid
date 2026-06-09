@@ -1,0 +1,322 @@
+<section
+  class="mada-story color-{{ section.settings.color_scheme }} gradient mada-story--{{ section.settings.layout }}"
+  style="
+    --story-padding-top: {{ section.settings.padding_top }}px;
+    --story-padding-bottom: {{ section.settings.padding_bottom }}px;
+  "
+>
+  <div class="mada-story__grid">
+    <div class="mada-story__media">
+      {%- if section.settings.image != blank -%}
+        {{
+          section.settings.image
+          | image_url: width: 1600
+          | image_tag:
+            loading: 'lazy',
+            widths: '375, 550, 750, 1100, 1600',
+            sizes: '(min-width: 990px) 50vw, 100vw',
+            alt: section.settings.image.alt | default: section.settings.heading | strip_html
+        }}
+      {%- else -%}
+        <img
+          src="{{ section.settings.default_image | default: 'mada-story-vanille.jpg' | asset_url }}"
+          alt="{{ section.settings.heading | strip_html | escape }}"
+          loading="lazy"
+          width="1280"
+          height="1600"
+        >
+      {%- endif -%}
+    </div>
+
+    <div class="mada-story__content">
+      {%- if section.settings.eyebrow != blank -%}
+        <p class="mada-story__eyebrow">{{ section.settings.eyebrow | escape }}</p>
+      {%- endif -%}
+
+      {%- if section.settings.heading != blank -%}
+        <h2 class="mada-story__heading">{{ section.settings.heading }}</h2>
+      {%- endif -%}
+
+      {%- if section.settings.body != blank -%}
+        <div class="mada-story__body rte">{{ section.settings.body }}</div>
+      {%- endif -%}
+
+      {%- if section.settings.signature != blank -%}
+        <p class="mada-story__signature">{{ section.settings.signature | escape }}</p>
+      {%- endif -%}
+
+      {%- if section.settings.button_label != blank -%}
+        <a
+          href="{{ section.settings.button_link | default: '#' }}"
+          class="button button--secondary mada-story__button"
+        >
+          {{ section.settings.button_label | escape }}
+        </a>
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+
+{% stylesheet %}
+  .mada-story {
+    border-top: 1px solid rgba(201, 162, 60, 0.5);
+  }
+
+  .mada-story__grid {
+    display: grid;
+    grid-template-columns: 1fr;
+  }
+
+  .mada-story__media {
+    position: relative;
+    overflow: hidden;
+    background: var(--mada-sable, #e8dfd0);
+    aspect-ratio: 1 / 1;
+  }
+
+  .mada-story__media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 1.2s cubic-bezier(0.2, 0, 0.1, 1);
+  }
+
+  @media (hover: hover) {
+    .mada-story__media:hover img {
+      transform: scale(1.04);
+    }
+  }
+
+  .mada-story__content {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 2.75rem 1.5rem 3.25rem;
+    border-top: 1px solid var(--mada-or, #c9a23c);
+  }
+
+  @media screen and (min-width: 990px) {
+    .mada-story__grid {
+      grid-template-columns: 1fr 1fr;
+      position: relative;
+      min-height: min(46vw, 760px);
+      align-items: stretch;
+    }
+
+    .mada-story__media {
+      aspect-ratio: auto;
+      height: 100%;
+    }
+
+    .mada-story--image_right .mada-story__media {
+      order: 2;
+    }
+
+    .mada-story__content {
+      border-top: 0;
+      padding: 3.5rem clamp(2.5rem, 5vw, 6rem);
+    }
+
+    .mada-story__grid::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      width: 1px;
+      background: var(--mada-or, #c9a23c);
+      transform: translateX(-0.5px);
+      z-index: 2;
+      pointer-events: none;
+    }
+  }
+
+  .mada-story__eyebrow {
+    margin: 0 0 1.5rem 0;
+    font-family: var(--font-body-family);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    opacity: 0.9;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .mada-story__eyebrow::before {
+    content: '';
+    width: 32px;
+    height: 1px;
+    background: var(--mada-or, #b8924a);
+  }
+
+  .mada-story__heading {
+    margin: 0 0 1.75rem 0;
+    font-family: var(--font-heading-family);
+    font-weight: 600;
+    font-size: clamp(2.5rem, 4.5vw, 3.75rem);
+    line-height: 1.08;
+    letter-spacing: -0.025em;
+  }
+
+  .mada-story__heading em {
+    font-style: italic;
+    font-weight: 500;
+    color: var(--mada-or, #b8924a);
+  }
+
+  .mada-story__body {
+    font-family: var(--font-body-family);
+    font-size: 1.1875rem;
+    line-height: 1.75;
+    max-width: 50ch;
+    opacity: 0.9;
+  }
+
+  .mada-story__body p {
+    margin: 0;
+  }
+
+  .mada-story__body p + p {
+    margin-top: 1.25rem;
+  }
+
+  .mada-story__signature {
+    margin: 2rem 0 0 0;
+    font-family: var(--font-heading-family);
+    font-style: italic;
+    font-size: 1.5rem;
+    color: var(--mada-or, #b8924a);
+  }
+
+  .mada-story__button {
+    margin-top: 2.5rem;
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Récit Mada",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    {
+      "type": "paragraph",
+      "content": "Sans image choisie, une image par défaut s'affiche. Déposez la vôtre dans Contenu > Fichiers pour la remplacer."
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Image"
+    },
+    {
+      "type": "select",
+      "id": "layout",
+      "label": "Position de l'image",
+      "default": "image_left",
+      "options": [
+        { "value": "image_left", "label": "À gauche" },
+        { "value": "image_right", "label": "À droite" }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "default_image",
+      "label": "Image par défaut (si aucune choisie)",
+      "default": "mada-story-vanille.jpg",
+      "options": [
+        { "value": "mada-story-vanille.jpg", "label": "Gousses de vanille (fond crème)" },
+        { "value": "mada-result-vanille.jpg", "label": "Dessert au chocolat (fond sombre)" },
+        { "value": "mada-hero-vanille.jpg", "label": "Vanille sur bois" },
+        { "value": "mada-origine-guadeloupe.jpg", "label": "Guadeloupe (baie)" },
+        { "value": "mada-origine-madagascar.jpg", "label": "Madagascar (hautes terres)" },
+        { "value": "mada-people-producteur.jpg", "label": "Producteur (sourire)" },
+        { "value": "mada-people-chef.jpg", "label": "Chef (sourire)" },
+        { "value": "mada-band-origine.jpg", "label": "Bande — Madagascar" },
+        { "value": "mada-band-usage.jpg", "label": "Bande — Dessert vanille" },
+        { "value": "mada-band-artisan.jpg", "label": "Bande — Artisan" }
+      ]
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Palette",
+      "default": "scheme-1"
+    },
+    {
+      "type": "header",
+      "content": "Contenu"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Sur-titre",
+      "default": "Notre origine"
+    },
+    {
+      "type": "richtext",
+      "id": "heading",
+      "label": "Titre",
+      "default": "<p>Une seule région : <em>Sambava</em></p>"
+    },
+    {
+      "type": "richtext",
+      "id": "body",
+      "label": "Texte",
+      "default": "<p>Nous achetons notre vanille en direct, auprès d'une coopérative de planteurs de la région SAVA, au nord-est de Madagascar. Pas de courtier, pas de mélange. Chaque lot garde le nom de sa parcelle et la date de sa récolte.</p><p>Cueillie à maturité, fermentée selon la méthode Bourbon, affinée plusieurs mois. C'est ce temps long qui donne le caviar noir et les notes de cacao.</p>"
+    },
+    {
+      "type": "text",
+      "id": "signature",
+      "label": "Signature",
+      "default": "Mada Arôme, importateur direct"
+    },
+    {
+      "type": "header",
+      "content": "Bouton"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Libellé",
+      "default": "Découvrir notre maison"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Lien"
+    },
+    {
+      "type": "header",
+      "content": "Espacement"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "label": "Padding haut",
+      "default": 96
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "label": "Padding bas",
+      "default": 96
+    }
+  ],
+  "presets": [
+    {
+      "name": "Récit Mada"
+    }
+  ]
+}
+{% endschema %}

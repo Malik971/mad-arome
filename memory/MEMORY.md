@@ -1,0 +1,4 @@
+- [Mada Arôme project](project_mada_arome.md) — Shopify B2B theme for premium Madagascar vanilla importer (Montpellier), built on Dawn 15
+- [No AI-template aesthetics](feedback_no_ai_aesthetics.md) — banned: glassmorphism, neon/gradients, floating animations, auto-carousels, decorative em-dashes, heavy shadows
+- [No marketing copy](feedback_no_marketing_copy.md) — sober, sensory, technical wording; no startup/growth/lifestyle vocabulary
+- [Shopify atomic-write trap](feedback_shopify_atomic_writes.md) — Windows atomic writes break `shopify theme dev`; project needs `.shopifyignore` with `*.tmp*`
