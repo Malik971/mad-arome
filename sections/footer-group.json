@@ -1,0 +1,61 @@
+{
+  "name": "t:sections.footer.name",
+  "type": "footer",
+  "sections": {
+    "footer": {
+      "type": "footer",
+      "blocks": {
+        "contact": {
+          "type": "text",
+          "settings": {
+            "heading": "Mada Arôme",
+            "subtext": "<p>Maison française de vanille de Madagascar.<br>Importateur direct, sélection sur critères organoleptiques.</p><p>12 rue de la Loge<br>34000 Montpellier<br>France</p><p>contact@madarome.fr<br>+33 (0)4 67 00 00 00</p>"
+          }
+        },
+        "lots": {
+          "type": "link_list",
+          "settings": {
+            "heading": "Nos lots",
+            "menu": "footer"
+          }
+        },
+        "maison": {
+          "type": "link_list",
+          "settings": {
+            "heading": "La maison",
+            "menu": "footer"
+          }
+        },
+        "pro": {
+          "type": "text",
+          "settings": {
+            "heading": "Espace pro",
+            "subtext": "<p>Compte professionnel sur justificatifs.<br>Tarifs dégressifs, échantillons gratuits, ligne directe.</p><p><a href=\"/pages/compte-pro\">Ouvrir un compte</a><br><a href=\"/pages/devis\">Demander un devis volume</a></p>"
+          }
+        }
+      },
+      "block_order": [
+        "contact",
+        "lots",
+        "maison",
+        "pro"
+      ],
+      "settings": {
+        "color_scheme": "scheme-3",
+        "newsletter_enable": false,
+        "newsletter_heading": "",
+        "show_social": false,
+        "enable_country_selector": false,
+        "enable_language_selector": false,
+        "payment_enable": false,
+        "show_policy": true,
+        "margin_top": 0,
+        "padding_top": 80,
+        "padding_bottom": 60
+      }
+    }
+  },
+  "order": [
+    "footer"
+  ]
+}

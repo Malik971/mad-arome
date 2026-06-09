@@ -1,0 +1,63 @@
+{% doc %}
+  Renders a centered row of accepted payment-method icons (decorative trust badges).
+  Uses Shopify's official payment SVGs via the `payment_type_svg_tag` filter.
+
+  @param {string} [heading] - Optional small heading shown above the icons.
+
+  @example
+  {% render 'payment-icons', heading: 'Moyens de paiement acceptés' %}
+{% enddoc %}
+
+{%- liquid
+  assign methods = 'visa,master,american_express,paypal,apple_pay,google_pay,shopify_pay' | split: ','
+-%}
+
+<div class="payment-icons">
+  {%- if heading != blank -%}
+    <p class="payment-icons__heading">{{ heading }}</p>
+  {%- endif -%}
+  <ul class="payment-icons__list">
+    {%- for method in methods -%}
+      <li class="payment-icons__item">{{ method | payment_type_svg_tag }}</li>
+    {%- endfor -%}
+  </ul>
+</div>
+
+{% stylesheet %}
+  .payment-icons {
+    margin-top: 1.5rem;
+    text-align: center;
+  }
+
+  .payment-icons__heading {
+    margin: 0 0 0.85rem 0;
+    font-family: var(--font-body-family);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    opacity: 0.65;
+  }
+
+  .payment-icons__list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem 0.6rem;
+  }
+
+  .payment-icons__item {
+    line-height: 0;
+  }
+
+  .payment-icons__item svg {
+    height: 30px;
+    width: auto;
+    display: block;
+    border-radius: 4px;
+  }
+{% endstylesheet %}

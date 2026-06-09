@@ -1,0 +1,182 @@
+{
+  "sections": {
+    "hero": {
+      "type": "mada-hero",
+      "settings": {
+        "height": "full",
+        "overlay_opacity": 70,
+        "text_align": "left",
+        "eyebrow": "Vanille de Madagascar · Origine Sambava",
+        "heading": "<p>La vanille, <em>à sa source</em></p>",
+        "lede": "Importée en direct des planteurs de Sambava. Sélectionnée gousse par gousse pour les chefs, pâtissiers et chocolatiers exigeants.",
+        "scroll_hint": "Découvrir",
+        "button_label_1": "Demander un échantillon",
+        "button_link_1": "/pages/echantillons",
+        "button_label_2": "Découvrir nos lots",
+        "button_link_2": "/collections/all"
+      }
+    },
+    "mada_lots": {
+      "type": "mada-lots",
+      "settings": {
+        "eyebrow": "Nos lots",
+        "quote": "<p>« On a grandi entre la Guadeloupe et Madagascar. Aujourd'hui, on importe la vanille qu'on aurait aimé trouver : fraîche, tracée, choisie à la main. »</p>",
+        "attribution": "Malik & Jason, fondateurs",
+        "button_label": "Voir le catalogue",
+        "button_link": "/collections/all",
+        "products_to_show": 8,
+        "color_scheme": "scheme-1",
+        "padding_top": 88,
+        "padding_bottom": 88
+      }
+    },
+    "reassurance": {
+      "type": "feature-bar",
+      "blocks": {
+        "origine": {
+          "type": "feature-item",
+          "settings": {
+            "icon": "pod",
+            "title": "Origine unique",
+            "text": "Sambava uniquement. Des parcelles nommées, jamais mélangées."
+          }
+        },
+        "direct": {
+          "type": "feature-item",
+          "settings": {
+            "icon": "import",
+            "title": "Lien direct",
+            "text": "Achat auprès des planteurs, sans courtier ni intermédiaire."
+          }
+        },
+        "recolte": {
+          "type": "feature-item",
+          "settings": {
+            "icon": "harvest",
+            "title": "Récolte à maturité",
+            "text": "Cueillie à point, fermentée et affinée plusieurs mois."
+          }
+        },
+        "qualite": {
+          "type": "feature-item",
+          "settings": {
+            "icon": "traceability",
+            "title": "Qualité mesurée",
+            "text": "Taux de vanilline contrôlé, lots reproductibles."
+          }
+        }
+      },
+      "block_order": ["origine", "direct", "recolte", "qualite"],
+      "settings": {
+        "eyebrow": "",
+        "heading": "",
+        "columns_desktop": "4",
+        "color_scheme": "scheme-1",
+        "padding_top": 72,
+        "padding_bottom": 72
+      }
+    },
+    "origines": {
+      "type": "mada-story",
+      "settings": {
+        "layout": "image_right",
+        "default_image": "mada-origine-guadeloupe.jpg",
+        "color_scheme": "scheme-1",
+        "eyebrow": "Notre origine",
+        "heading": "<p>De la <em>Guadeloupe</em> à Madagascar</p>",
+        "body": "<p>Mada Arôme réunit deux îles à vanille. L'un de nous vient de Guadeloupe, l'autre de Madagascar. Nous travaillons aujourd'hui depuis Montpellier pour importer en direct le meilleur de ces deux terroirs.</p><p>Deux profils de vanille, une seule exigence : récolte à maturité, affinage long, traçabilité du planteur jusqu'à votre laboratoire.</p>",
+        "signature": "Malik & Jason, fondateurs",
+        "button_label": "Notre histoire",
+        "button_link": "/pages/notre-maison",
+        "padding_top": 112,
+        "padding_bottom": 112
+      }
+    },
+    "galerie": {
+      "type": "mada-gallery",
+      "settings": {
+        "eyebrow": "De la gousse au dessert",
+        "heading": "<p>Un arôme, mille créations</p>",
+        "intro": "<p>De la gousse de Sambava aux desserts des plus belles tables, nos arômes accompagnent chaque geste, jusqu'à l'assiette.</p>",
+        "color_scheme": "scheme-1",
+        "tile_1_label": "Vanille de Sambava",
+        "tile_1_caption": "Gousses entières, caviar noir",
+        "tile_2_label": "Cannelle",
+        "tile_2_caption": "Bois, chaleur, rondeur",
+        "tile_3_label": "Girofle",
+        "tile_3_caption": "Notes chaudes et boisées",
+        "tile_4_label": "Crème brûlée",
+        "tile_4_caption": "La vanille en majesté",
+        "tile_5_label": "Chocolat fondant",
+        "tile_5_caption": "Entremets et pâtisserie",
+        "tile_6_label": "Crèmes et entremets",
+        "tile_6_caption": "Glaces, crèmes, desserts",
+        "padding_top": 104,
+        "padding_bottom": 104
+      }
+    },
+    "cta_pro": {
+      "type": "rich-text",
+      "blocks": {
+        "heading": {
+          "type": "heading",
+          "settings": {
+            "heading": "Ouvrir un compte professionnel",
+            "heading_size": "h1"
+          }
+        },
+        "text": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Justificatifs Kbis et n° de TVA requis. Vous obtenez l'accès aux tarifs dégressifs, aux kits d'échantillons gratuits et à une ligne directe avec notre équipe.</p>"
+          }
+        },
+        "buttons": {
+          "type": "button",
+          "settings": {
+            "button_label": "Contacter notre équipe",
+            "button_link": "/pages/contact",
+            "button_style_secondary": false,
+            "button_label_2": "Demander un devis volume",
+            "button_link_2": "/pages/devis"
+          }
+        }
+      },
+      "block_order": ["heading", "text", "buttons"],
+      "settings": {
+        "desktop_content_position": "center",
+        "content_alignment": "center",
+        "color_scheme": "scheme-3",
+        "full_width": true,
+        "padding_top": 96,
+        "padding_bottom": 96
+      }
+    },
+    "journal": {
+      "type": "featured-blog",
+      "settings": {
+        "heading": "Le journal",
+        "heading_size": "h2",
+        "blog": "actualites",
+        "post_limit": 3,
+        "columns_desktop": 3,
+        "show_view_all": true,
+        "show_image": true,
+        "show_date": true,
+        "show_author": false,
+        "color_scheme": "scheme-1",
+        "padding_top": 80,
+        "padding_bottom": 80
+      }
+    }
+  },
+  "order": [
+    "hero",
+    "mada_lots",
+    "reassurance",
+    "origines",
+    "galerie",
+    "cta_pro",
+    "journal"
+  ]
+}

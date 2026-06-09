@@ -1,0 +1,213 @@
+{%- liquid
+  assign columns_desktop = section.settings.columns_desktop | default: 4
+-%}
+
+<section
+  class="feature-bar color-{{ section.settings.color_scheme }} gradient"
+  style="
+    --feature-bar-padding-top: {{ section.settings.padding_top }}px;
+    --feature-bar-padding-bottom: {{ section.settings.padding_bottom }}px;
+    --feature-bar-columns: {{ columns_desktop }};
+  "
+>
+  <div class="page-width">
+    {%- if section.settings.eyebrow != blank -%}
+      <p class="feature-bar__eyebrow">{{ section.settings.eyebrow | escape }}</p>
+    {%- endif -%}
+
+    {%- if section.settings.heading != blank -%}
+      <h2 class="feature-bar__heading">{{ section.settings.heading | escape }}</h2>
+    {%- endif -%}
+
+    <div class="feature-bar__grid">
+      {% content_for 'blocks' %}
+    </div>
+  </div>
+</section>
+
+{% stylesheet %}
+  .feature-bar {
+    padding-top: var(--feature-bar-padding-top);
+    padding-bottom: var(--feature-bar-padding-bottom);
+  }
+
+  .feature-bar__eyebrow {
+    margin: 0 0 16px 0;
+    font-family: var(--font-body-family);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    opacity: 0.9;
+  }
+
+  .feature-bar__heading {
+    margin: 0 0 56px 0;
+    font-family: var(--font-heading-family);
+    font-weight: 600;
+    font-size: clamp(2.25rem, 4vw, 3.25rem);
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+    max-width: 28ch;
+  }
+
+  .feature-bar__grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 40px 32px;
+  }
+
+  @media screen and (min-width: 750px) {
+    .feature-bar__grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media screen and (min-width: 990px) {
+    .feature-bar__grid {
+      grid-template-columns: repeat(var(--feature-bar-columns), 1fr);
+    }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Bandeau Features",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Sur-titre"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Titre"
+    },
+    {
+      "type": "select",
+      "id": "columns_desktop",
+      "label": "Colonnes (desktop)",
+      "default": "4",
+      "options": [
+        { "value": "2", "label": "2" },
+        { "value": "3", "label": "3" },
+        { "value": "4", "label": "4" }
+      ]
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Palette",
+      "default": "scheme-1"
+    },
+    {
+      "type": "header",
+      "content": "Espacement"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Padding haut",
+      "default": 72
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Padding bas",
+      "default": 72
+    }
+  ],
+  "blocks": [
+    {
+      "type": "feature-item"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Bandeau réassurance",
+      "settings": {
+        "columns_desktop": "4"
+      },
+      "blocks": [
+        {
+          "type": "feature-item",
+          "settings": {
+            "icon": "import",
+            "title": "Importation directe",
+            "text": "De la parcelle à votre laboratoire, sans intermédiaire."
+          }
+        },
+        {
+          "type": "feature-item",
+          "settings": {
+            "icon": "traceability",
+            "title": "Traçabilité parcelle",
+            "text": "Chaque lot porte le nom de sa parcelle et sa date de récolte."
+          }
+        },
+        {
+          "type": "feature-item",
+          "settings": {
+            "icon": "sample",
+            "title": "Échantillons sous 48h",
+            "text": "Kit de comparaison à l'aveugle pour vos chefs."
+          }
+        },
+        {
+          "type": "feature-item",
+          "settings": {
+            "icon": "pricing",
+            "title": "Tarification dégressive",
+            "text": "Grille volume, contrats annuels, conditions B2B."
+          }
+        }
+      ]
+    },
+    {
+      "name": "Savoir-faire (3 étapes)",
+      "settings": {
+        "eyebrow": "Notre savoir-faire",
+        "heading": "De la gousse verte au caviar noir",
+        "columns_desktop": "3"
+      },
+      "blocks": [
+        {
+          "type": "feature-item",
+          "settings": {
+            "icon": "harvest",
+            "title": "Récolte verte",
+            "text": "Cueillette manuelle à maturité, parcelle par parcelle, à Sambava."
+          }
+        },
+        {
+          "type": "feature-item",
+          "settings": {
+            "icon": "ferment",
+            "title": "Fermentation",
+            "text": "Échaudage puis étuvage. La gousse prend sa couleur et ses arômes."
+          }
+        },
+        {
+          "type": "feature-item",
+          "settings": {
+            "icon": "dry",
+            "title": "Affinage",
+            "text": "Séchage lent et affinage en malle pendant plusieurs mois."
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,390 @@
+{%- liquid
+  assign products_list = collections.all.products
+  if section.settings.collection != blank
+    assign products_list = section.settings.collection.products
+  endif
+  assign show_limit = section.settings.products_to_show | default: 8
+-%}
+
+<section
+  class="mada-lots color-{{ section.settings.color_scheme }} gradient"
+  style="--lots-pt: {{ section.settings.padding_top }}px; --lots-pb: {{ section.settings.padding_bottom }}px;"
+>
+  <div class="page-width mada-lots__grid">
+    <div class="mada-lots__intro">
+      {%- if section.settings.eyebrow != blank -%}
+        <p class="mada-lots__eyebrow">{{ section.settings.eyebrow | escape }}</p>
+      {%- endif -%}
+      {%- if section.settings.quote != blank -%}
+        <blockquote class="mada-lots__quote">{{ section.settings.quote }}</blockquote>
+      {%- endif -%}
+      {%- if section.settings.attribution != blank -%}
+        <p class="mada-lots__attribution">{{ section.settings.attribution | escape }}</p>
+      {%- endif -%}
+      {%- if section.settings.button_label != blank -%}
+        <a href="{{ section.settings.button_link | default: '#' }}" class="button button--secondary mada-lots__button">
+          {{ section.settings.button_label | escape }}
+        </a>
+      {%- endif -%}
+    </div>
+
+    <div class="mada-lots__slider">
+      <div class="mada-lots__row">
+        {%- for product in products_list limit: show_limit -%}
+          {%- liquid
+            assign ribbon = ''
+            assign ribbon_mod = ''
+            if product.tags contains 'edition-limitee'
+              assign ribbon = 'Édition limitée'
+              assign ribbon_mod = 'limited'
+            elsif product.tags contains 'nouveau'
+              assign ribbon = 'Nouveau'
+              assign ribbon_mod = 'new'
+            elsif product.tags contains 'stock-faible'
+              assign ribbon = 'Stock faible'
+              assign ribbon_mod = 'low'
+            endif
+          -%}
+          <article class="mada-lots__card">
+            <a href="{{ product.url }}" class="mada-lots__media">
+              {%- if ribbon != blank -%}
+                <span class="mada-lots__ribbon mada-lots__ribbon--{{ ribbon_mod }}">{{ ribbon }}</span>
+              {%- endif -%}
+              {%- if product.featured_image -%}
+                {%- assign card_alt = product.title | escape -%}
+                {{
+                  product.featured_image
+                  | image_url: width: 600
+                  | image_tag: loading: 'lazy', widths: '300, 600', sizes: '280px', alt: card_alt, class: 'mada-lots__img'
+                }}
+              {%- endif -%}
+            </a>
+            <div class="mada-lots__body">
+              <a href="{{ product.url }}" class="mada-lots__title">{{ product.title | escape }}</a>
+              <span class="mada-lots__price">{{ product.price | money }}</span>
+              {%- if product.description != blank -%}
+                <p class="mada-lots__desc">{{ product.description | strip_html | truncatewords: 14 }}</p>
+              {%- endif -%}
+            </div>
+          </article>
+        {%- endfor -%}
+      </div>
+
+      <div class="mada-lots__arrows">
+        <button type="button" class="mada-lots__arrow" data-dir="prev" aria-label="Précédent">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6" /></svg>
+        </button>
+        <button type="button" class="mada-lots__arrow" data-dir="next" aria-label="Suivant">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6" /></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% stylesheet %}
+  .mada-lots {
+    padding-top: var(--lots-pt);
+    padding-bottom: var(--lots-pb);
+  }
+
+  .mada-lots__grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+  }
+
+  @media screen and (min-width: 990px) {
+    .mada-lots__grid {
+      grid-template-columns: minmax(260px, 0.85fr) 2fr;
+      gap: 3.5rem;
+      align-items: center;
+    }
+  }
+
+  .mada-lots__eyebrow {
+    margin: 0 0 1.5rem 0;
+    font-family: var(--font-body-family);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    opacity: 0.7;
+  }
+
+  .mada-lots__quote {
+    margin: 0;
+    font-family: var(--font-heading-family);
+    font-style: italic;
+    font-weight: 500;
+    font-size: clamp(1.5rem, 2.6vw, 2.25rem);
+    line-height: 1.35;
+    letter-spacing: -0.01em;
+  }
+
+  .mada-lots__quote p {
+    margin: 0;
+  }
+
+  .mada-lots__attribution {
+    margin: 1.5rem 0 0 0;
+    font-family: var(--font-body-family);
+    font-size: 1rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+  }
+
+  .mada-lots__button {
+    margin-top: 2rem;
+  }
+
+  .mada-lots__slider {
+    position: relative;
+  }
+
+  .mada-lots__row {
+    display: flex;
+    gap: 1.5rem;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    padding-bottom: 1rem;
+    scrollbar-width: none;
+  }
+
+  .mada-lots__row::-webkit-scrollbar {
+    display: none;
+  }
+
+  .mada-lots__card {
+    flex: 0 0 264px;
+    width: 264px;
+    scroll-snap-align: start;
+  }
+
+  .mada-lots__media {
+    position: relative;
+    display: block;
+    aspect-ratio: 1 / 1;
+    overflow: hidden;
+    background: var(--mada-sable);
+    border-radius: 2px;
+  }
+
+  .mada-lots__img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 1s cubic-bezier(0.2, 0, 0.1, 1);
+  }
+
+  @media (hover: hover) {
+    .mada-lots__card:hover .mada-lots__img {
+      transform: scale(1.05);
+    }
+  }
+
+  .mada-lots__ribbon {
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 1;
+    font-family: var(--font-body-family);
+    font-size: 0.6875rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 0.42rem 0.75rem;
+    border-radius: 0 0 2px 0;
+  }
+
+  .mada-lots__ribbon--new {
+    background: var(--mada-or);
+    color: var(--mada-brun);
+  }
+
+  .mada-lots__ribbon--limited {
+    background: var(--mada-laterite);
+    color: var(--mada-ivoire);
+  }
+
+  .mada-lots__ribbon--low {
+    background: var(--mada-brun);
+    color: var(--mada-ivoire);
+  }
+
+  .mada-lots__body {
+    padding-top: 1rem;
+  }
+
+  .mada-lots__title {
+    display: block;
+    font-family: var(--font-heading-family);
+    font-weight: 600;
+    font-size: 1.25rem;
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+    text-decoration: none;
+    color: inherit;
+  }
+
+  .mada-lots__title:hover {
+    color: var(--mada-or);
+  }
+
+  .mada-lots__price {
+    display: block;
+    margin-top: 0.4rem;
+    font-family: var(--font-body-family);
+    font-weight: 600;
+    font-size: 1.0625rem;
+  }
+
+  .mada-lots__desc {
+    margin: 0.55rem 0 0 0;
+    font-family: var(--font-body-family);
+    font-size: 0.9375rem;
+    line-height: 1.5;
+    opacity: 0.8;
+  }
+
+  .mada-lots__arrows {
+    display: flex;
+    gap: 0.5rem;
+    justify-content: flex-end;
+    margin-top: 0.25rem;
+  }
+
+  .mada-lots__arrow {
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    border: 1px solid rgba(43, 24, 16, 0.3);
+    background: transparent;
+    color: var(--mada-brun);
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+  }
+
+  .mada-lots__arrow:hover {
+    background: var(--mada-brun);
+    color: var(--mada-ivoire);
+    border-color: var(--mada-brun);
+  }
+{% endstylesheet %}
+
+{% javascript %}
+  document.querySelectorAll('.mada-lots__slider').forEach(function (slider) {
+    var row = slider.querySelector('.mada-lots__row');
+    if (!row) return;
+    slider.querySelectorAll('.mada-lots__arrow').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var dir = btn.getAttribute('data-dir') === 'next' ? 1 : -1;
+        row.scrollBy({ left: row.clientWidth * 0.85 * dir, behavior: 'smooth' });
+      });
+    });
+  });
+{% endjavascript %}
+
+{% schema %}
+{
+  "name": "Lots + citation",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Citation fondateurs (colonne gauche)"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Sur-titre",
+      "default": "Nos lots"
+    },
+    {
+      "type": "richtext",
+      "id": "quote",
+      "label": "Citation",
+      "default": "<p>« On a grandi entre la Guadeloupe et Madagascar. Aujourd'hui, on importe la vanille qu'on aurait aimé trouver : fraîche, tracée, choisie à la main. »</p>"
+    },
+    {
+      "type": "text",
+      "id": "attribution",
+      "label": "Signature",
+      "default": "Malik & Jason, fondateurs"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Bouton",
+      "default": "Voir le catalogue"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Lien du bouton"
+    },
+    {
+      "type": "header",
+      "content": "Carrousel de produits (colonne droite)"
+    },
+    {
+      "type": "paragraph",
+      "content": "Sans collection choisie, tous les produits s'affichent. Banderoles via les tags produit : nouveau, edition-limitee, stock-faible."
+    },
+    {
+      "type": "collection",
+      "id": "collection",
+      "label": "Collection"
+    },
+    {
+      "type": "range",
+      "id": "products_to_show",
+      "label": "Nombre de produits",
+      "min": 4,
+      "max": 12,
+      "step": 1,
+      "default": 8
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Palette",
+      "default": "scheme-1"
+    },
+    {
+      "type": "header",
+      "content": "Espacement"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "label": "Padding haut",
+      "default": 88
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "label": "Padding bas",
+      "default": 88
+    }
+  ],
+  "presets": [
+    {
+      "name": "Lots + citation"
+    }
+  ]
+}
+{% endschema %}

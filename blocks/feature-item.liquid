@@ -1,0 +1,98 @@
+{% doc %}
+  Renders a single feature with a line icon, short title and one-line description.
+  Designed for use inside the `feature-bar` section (reassurance band, savoir-faire steps).
+
+  @example
+  {% content_for 'block', type: 'feature-item', id: 'tracabilite' %}
+{% enddoc %}
+
+<div class="feature-item" {{ block.shopify_attributes }}>
+  {%- if block.settings.icon != 'none' -%}
+    <div class="feature-item__icon">
+      {% render 'icon-line', name: block.settings.icon, size: 32 %}
+    </div>
+  {%- endif -%}
+
+  {%- if block.settings.title != blank -%}
+    <h3 class="feature-item__title">{{ block.settings.title | escape }}</h3>
+  {%- endif -%}
+
+  {%- if block.settings.text != blank -%}
+    <p class="feature-item__text">{{ block.settings.text | escape }}</p>
+  {%- endif -%}
+</div>
+
+{% stylesheet %}
+  .feature-item {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+    text-align: left;
+  }
+
+  .feature-item__icon {
+    color: var(--mada-or, #C9A23C);
+    line-height: 0;
+  }
+
+  .feature-item__title {
+    margin: 0;
+    font-family: var(--font-heading-family);
+    font-weight: 600;
+    font-size: 1.5rem;
+    letter-spacing: -0.015em;
+    line-height: 1.2;
+  }
+
+  .feature-item__text {
+    margin: 0;
+    font-family: var(--font-body-family);
+    font-size: 1.125rem;
+    line-height: 1.65;
+    opacity: 0.9;
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Feature",
+  "settings": [
+    {
+      "type": "select",
+      "id": "icon",
+      "label": "Icône",
+      "default": "leaf",
+      "options": [
+        { "value": "none", "label": "Aucune" },
+        { "value": "import", "label": "Importation" },
+        { "value": "traceability", "label": "Traçabilité" },
+        { "value": "sample", "label": "Échantillon" },
+        { "value": "pricing", "label": "Tarification" },
+        { "value": "harvest", "label": "Récolte" },
+        { "value": "ferment", "label": "Fermentation" },
+        { "value": "dry", "label": "Affinage" },
+        { "value": "leaf", "label": "Feuille" },
+        { "value": "pod", "label": "Gousse" }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Titre",
+      "default": "Titre court"
+    },
+    {
+      "type": "textarea",
+      "id": "text",
+      "label": "Description",
+      "default": "Une ou deux lignes maximum."
+    }
+  ],
+  "presets": [
+    {
+      "name": "Feature"
+    }
+  ]
+}
+{% endschema %}

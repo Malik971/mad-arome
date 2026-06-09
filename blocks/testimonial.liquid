@@ -1,0 +1,121 @@
+{% doc %}
+  Renders a single chef testimonial: short quote with attribution.
+  Designed for use inside the `testimonials` section (static list, no carousel).
+
+  @example
+  {% content_for 'block', type: 'testimonial', id: 'lenotre' %}
+{% enddoc %}
+
+<figure class="testimonial" {{ block.shopify_attributes }}>
+  {%- if block.settings.quote != blank -%}
+    <blockquote class="testimonial__quote">
+      <p>{{ block.settings.quote | escape | newline_to_br }}</p>
+    </blockquote>
+  {%- endif -%}
+
+  <figcaption class="testimonial__attribution">
+    {%- if block.settings.author != blank -%}
+      <span class="testimonial__author">{{ block.settings.author | escape }}</span>
+    {%- endif -%}
+    {%- if block.settings.role != blank -%}
+      <span class="testimonial__role">{{ block.settings.role | escape }}</span>
+    {%- endif -%}
+    {%- if block.settings.house != blank -%}
+      <span class="testimonial__house">{{ block.settings.house | escape }}</span>
+    {%- endif -%}
+  </figcaption>
+</figure>
+
+{% stylesheet %}
+  .testimonial {
+    margin: 0;
+    padding: 32px 0;
+    border-top: var(--mada-rule);
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .testimonial:first-child {
+    border-top: none;
+    padding-top: 0;
+  }
+
+  .testimonial__quote {
+    margin: 0;
+    font-family: var(--font-heading-family);
+    font-style: italic;
+    font-weight: 500;
+    font-size: clamp(1.5rem, 2.8vw, 2.125rem);
+    letter-spacing: -0.01em;
+    line-height: 1.45;
+  }
+
+  .testimonial__quote p {
+    margin: 0;
+  }
+
+  .testimonial__quote p::before {
+    content: '« ';
+  }
+
+  .testimonial__quote p::after {
+    content: ' »';
+  }
+
+  .testimonial__attribution {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    font-family: var(--font-body-family);
+    font-size: 1.0625rem;
+    line-height: 1.55;
+  }
+
+  .testimonial__author {
+    font-weight: 600;
+    letter-spacing: 0.02em;
+  }
+
+  .testimonial__role,
+  .testimonial__house {
+    opacity: 0.7;
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Témoignage",
+  "settings": [
+    {
+      "type": "textarea",
+      "id": "quote",
+      "label": "Citation",
+      "default": "Une régularité remarquable d'un lot à l'autre. Les notes pruneau et cacao tiennent la cuisson."
+    },
+    {
+      "type": "text",
+      "id": "author",
+      "label": "Nom",
+      "default": "Chef Auteur"
+    },
+    {
+      "type": "text",
+      "id": "role",
+      "label": "Fonction",
+      "default": "Chef pâtissier"
+    },
+    {
+      "type": "text",
+      "id": "house",
+      "label": "Maison, ville",
+      "default": "Maison Exemple, Paris"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Témoignage"
+    }
+  ]
+}
+{% endschema %}

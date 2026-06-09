@@ -1,0 +1,315 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-product",
+      "blocks": {
+        "vendor": {
+          "type": "text",
+          "settings": {
+            "text": "{{ product.vendor }}",
+            "text_style": "uppercase"
+          }
+        },
+        "title": {
+          "type": "title"
+        },
+        "caption": {
+          "type": "text",
+          "settings": {
+            "text": "{{ product.metafields.descriptors.subtitle.value }}",
+            "text_style": "subtitle"
+          }
+        },
+        "price": {
+          "type": "price"
+        },
+        "product_highlights": {
+          "type": "product-highlights",
+          "settings": {
+            "icon_1": "traceability",
+            "text_1": "Origine Sambava, parcelle tracée",
+            "icon_2": "ferment",
+            "text_2": "Fermentation Bourbon traditionnelle",
+            "icon_3": "pod",
+            "text_3": "Taux de vanilline garanti par lot"
+          }
+        },
+        "lot_specs": {
+          "type": "lot-specs",
+          "settings": {
+            "spec_1_label": "Parcelle",
+            "spec_1_value": "Antalaha N°4",
+            "spec_2_label": "Récolte",
+            "spec_2_value": "Octobre 2025",
+            "spec_3_label": "Taux de vanilline",
+            "spec_3_value": "2,4 %",
+            "spec_4_label": "Conditionnement",
+            "spec_4_value": "Sachet hermétique 100 g"
+          }
+        },
+        "variant_picker": {
+          "type": "variant_picker",
+          "settings": {
+            "picker_type": "button"
+          }
+        },
+        "quantity_selector": {
+          "type": "quantity_selector"
+        },
+        "buy_buttons": {
+          "type": "buy_buttons",
+          "settings": {
+            "show_dynamic_checkout": true,
+            "show_gift_card_recipient": false
+          }
+        },
+        "trust_badges": {
+          "type": "trust_badges",
+          "settings": {
+            "heading": "Paiement 100% sécurisé",
+            "show_cards": true,
+            "label_cards": "Visa / Mastercard",
+            "show_paypal": true,
+            "label_paypal": "PayPal",
+            "show_apple": true,
+            "label_apple": "Apple Pay",
+            "show_google": true,
+            "label_google": "Google Pay",
+            "show_transfer": true,
+            "label_transfer": "Virement bancaire",
+            "show_guarantee": true,
+            "label_guarantee": "Satisfait ou remboursé"
+          }
+        },
+        "complementary": {
+          "type": "complementary",
+          "settings": {
+            "block_heading": "Se marie avec",
+            "make_collapsible_row": false,
+            "product_list_limit": 10,
+            "products_per_page": 1,
+            "pagination_style": "counter",
+            "image_ratio": "square",
+            "enable_quick_add": true
+          }
+        },
+        "description": {
+          "type": "description"
+        },
+        "collapsible_sourcing": {
+          "type": "collapsible_tab",
+          "settings": {
+            "heading": "Sourcing et traçabilité",
+            "icon": "leaf",
+            "content": "<p>Lot issu d'une parcelle identifiée de la coopérative SAVA, région de Sambava (nord-est Madagascar). Récolte manuelle à maturité. Fermentation Bourbon traditionnelle sur place. Affinage en malle pendant 8 mois minimum avant départ.</p>",
+            "page": ""
+          }
+        },
+        "collapsible_conditionnement": {
+          "type": "collapsible_tab",
+          "settings": {
+            "heading": "Conditionnement et conservation",
+            "icon": "box",
+            "content": "<p>Sachet hermétique double-paroi, conservation 24 mois à l'abri de la lumière entre 15 et 25°C. Sur demande : conditionnement en bocal verre ou en sachet sous-vide pour gros volumes.</p>",
+            "page": ""
+          }
+        },
+        "collapsible_pro": {
+          "type": "collapsible_tab",
+          "settings": {
+            "heading": "Tarifs professionnels",
+            "icon": "clipboard",
+            "content": "<p>Tarification dégressive à partir de 500 g. Conditions de paiement à 30 jours nettes pour les comptes pro validés. <a href=\"/pages/devis\">Demander un devis volume</a>.</p>",
+            "page": ""
+          }
+        },
+        "share": {
+          "type": "share",
+          "settings": {
+            "share_label": "Partager"
+          }
+        }
+      },
+      "block_order": [
+        "vendor",
+        "title",
+        "caption",
+        "price",
+        "product_highlights",
+        "lot_specs",
+        "variant_picker",
+        "quantity_selector",
+        "buy_buttons",
+        "trust_badges",
+        "complementary",
+        "description",
+        "collapsible_sourcing",
+        "collapsible_conditionnement",
+        "collapsible_pro",
+        "share"
+      ],
+      "settings": {
+        "enable_sticky_info": true,
+        "gallery_layout": "thumbnail_slider",
+        "media_size": "large",
+        "constrain_to_viewport": true,
+        "mobile_thumbnails": "show",
+        "hide_variants": true,
+        "enable_video_looping": false,
+        "padding_top": 48,
+        "padding_bottom": 48
+      }
+    },
+    "origine_produit": {
+      "type": "mada-story",
+      "settings": {
+        "layout": "image_left",
+        "default_image": "mada-band-origine.jpg",
+        "color_scheme": "scheme-1",
+        "eyebrow": "L'origine",
+        "heading": "<p>Une vanille que l'on <em>connaît</em></p>",
+        "body": "<p>Chaque lot vient d'une parcelle identifiée de la région de Sambava, au nord-est de Madagascar. Récolte à maturité, fermentation Bourbon, affinage long : rien n'est laissé au hasard.</p>",
+        "signature": "",
+        "button_label": "Voir notre maison",
+        "button_link": "/pages/notre-maison",
+        "padding_top": 104,
+        "padding_bottom": 104
+      }
+    },
+    "usage_produit": {
+      "type": "mada-story",
+      "settings": {
+        "layout": "image_right",
+        "default_image": "mada-band-usage.jpg",
+        "color_scheme": "scheme-1",
+        "eyebrow": "En cuisine",
+        "heading": "<p>Le geste <em>juste</em></p>",
+        "body": "<p>Fendez la gousse, grattez le caviar, puis infusez gousse et graines dans un liquide chaud hors du feu. La gousse séchée parfume aussi un sucre ou une crème laissée au repos.</p>",
+        "signature": "",
+        "button_label": "Conseils d'utilisation",
+        "button_link": "/pages/savoir-faire",
+        "padding_top": 104,
+        "padding_bottom": 104
+      }
+    },
+    "producteurs": {
+      "type": "mada-story",
+      "settings": {
+        "layout": "image_left",
+        "default_image": "mada-band-artisan.jpg",
+        "color_scheme": "scheme-1",
+        "eyebrow": "Lien direct",
+        "heading": "<p>Entre de <em>bonnes mains</em></p>",
+        "body": "<p>Nous achetons en direct, sans intermédiaire. C'est mieux rémunérer les planteurs et garantir une qualité régulière, lot après lot.</p>",
+        "signature": "",
+        "button_label": "Notre histoire",
+        "button_link": "/pages/notre-maison",
+        "padding_top": 104,
+        "padding_bottom": 104
+      }
+    },
+    "avis": {
+      "type": "testimonials",
+      "blocks": {
+        "t1": {
+          "type": "testimonial",
+          "settings": {
+            "quote": "La régularité d'un lot à l'autre est rare. Le profil pruneau et cacao tient la cuisson, c'est exactement ce qu'on cherche.",
+            "author": "Marc Dubois",
+            "role": "Chef pâtissier",
+            "house": "Pâtisserie Dubois, Lyon"
+          }
+        },
+        "t2": {
+          "type": "testimonial",
+          "settings": {
+            "quote": "On suit la même parcelle depuis trois ans. Le grain de la gousse, le caviar : c'est constant.",
+            "author": "Camille Renaud",
+            "role": "Chef chocolatier",
+            "house": "Maison Renaud, Bordeaux"
+          }
+        },
+        "t3": {
+          "type": "testimonial",
+          "settings": {
+            "quote": "Le service échantillon nous a permis de comparer trois origines à l'aveugle avant de signer un contrat annuel.",
+            "author": "Laurent Mercier",
+            "role": "Chef pâtissier",
+            "house": "Restaurant Mercier, Paris"
+          }
+        }
+      },
+      "block_order": ["t1", "t2", "t3"],
+      "settings": {
+        "eyebrow": "Avis",
+        "heading": "Ce qu'en disent les chefs",
+        "intro": "<p>Pâtissiers, chocolatiers et restaurateurs qui travaillent ce lot au quotidien.</p>",
+        "color_scheme": "scheme-1",
+        "padding_top": 88,
+        "padding_bottom": 88
+      }
+    },
+    "cta_email": {
+      "type": "rich-text",
+      "blocks": {
+        "heading": {
+          "type": "heading",
+          "settings": {
+            "heading": "Une question sur ce lot ?",
+            "heading_size": "h1"
+          }
+        },
+        "text": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Besoin d'une fiche technique, d'un échantillon ou d'un conseil d'utilisation ? Écrivez-nous, nous répondons vite.</p>"
+          }
+        },
+        "buttons": {
+          "type": "button",
+          "settings": {
+            "button_label": "Écrire à notre équipe",
+            "button_link": "mailto:malik97un@gmail.com",
+            "button_style_secondary": false,
+            "button_label_2": "Demander un échantillon",
+            "button_link_2": "/pages/echantillons"
+          }
+        }
+      },
+      "block_order": ["heading", "text", "buttons"],
+      "settings": {
+        "desktop_content_position": "center",
+        "content_alignment": "center",
+        "color_scheme": "scheme-2",
+        "full_width": true,
+        "padding_top": 88,
+        "padding_bottom": 88
+      }
+    },
+    "related_products": {
+      "type": "related-products",
+      "settings": {
+        "heading": "Vous pourriez aussi aimer",
+        "heading_size": "h2",
+        "columns_desktop": 4,
+        "color_scheme": "scheme-1",
+        "image_ratio": "portrait",
+        "show_secondary_image": true,
+        "show_vendor": false,
+        "show_rating": false,
+        "columns_mobile": "2",
+        "padding_top": 80,
+        "padding_bottom": 80
+      }
+    }
+  },
+  "order": [
+    "main",
+    "origine_produit",
+    "usage_produit",
+    "producteurs",
+    "avis",
+    "cta_email",
+    "related_products"
+  ]
+}
